@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Tooling selector | Offline demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="selector.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <svg width="38" height="42" viewBox="0 0 38 42" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 2 36 12V30L19 40 2 30V12Z"/>
+        <rect x="11" y="12" width="16" height="6" rx="2"/>
+        <path d="M15 18v11l4 2 4-2V18m-8 6 8-3m-8 7 8-3"/>
+      </svg>
+      <strong>Tooling selector</strong>
+      <span class="online">Offline demo</span>
+      <button id="reset" class="secondary">Reset</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1 id="title" tabindex="-1">Configure a tool</h1>
+      <label class="examples">Load example
+        <select id="example">
+          <option value="standard">Inline driver · Standard fit</option>
+          <option value="alternative">Offset driver · Catalog gap</option>
+          <option value="override">Vacuum pickup · Override</option>
+          <option value="missing">Long screw · No match</option>
+          <option value="custom" disabled>Custom inputs</option>
+        </select>
+      </label>
+    </div>
+    <nav aria-label="Workflow">
+      <button aria-current="step">1 <span>Selection</span></button>
+      <button disabled>2 <span>Catalog</span></button>
+      <button disabled>3 <span>Workspace</span></button>
+      <button disabled>4 <span>CAD handoff</span></button>
+    </nav>
+    <div id="selection">
+      <form id="inputs" class="panel" novalidate>
+        <h2><svg width="26" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M1 4h24M1 12h24M1 20h24"/><g fill="currentColor">
+          <circle cx="8" cy="4" r="2.4"/><circle cx="18" cy="12" r="2.4"/><circle cx="11" cy="20" r="2.4"/></g>
+        </svg>Fastener inputs</h2>
+        <label class="family">Tool family<select name="family" id="family"></select></label>
+        <svg class="drawing" viewBox="0 0 340 146" role="img" aria-label="Screw schematic showing head diameter, shank diameter and full tip-to-head length. Not to scale.">
+          <defs>
+            <pattern id="thread" width="9" height="34" patternUnits="userSpaceOnUse"><path d="M0 0l6 34" stroke="#354348" stroke-width="1.2"/></pattern>
+            <marker id="arrow" orient="auto-start-reverse" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0L6 3 0 6Z" fill="#00766b"/></marker>
+          </defs>
+          <g stroke="#202e31" stroke-width="1.7" fill="white">
+            <path d="M61 24H89L96 30V96L89 102H61L54 94V32Z"/>
+            <path d="M54 43H89M54 83H89M89 24V102"/>
+            <path d="M96 46H275L284 52V74L275 80H96Z"/>
+            <rect x="143" y="46" width="132" height="34" fill="url(#thread)"/>
+            <path d="M43 63H293" stroke-dasharray="14 4 2 4" stroke-width=".8"/>
+          </g>
+          <g stroke="#00766b" stroke-width="1.4">
+            <path d="M24 24h26M24 102h26M288 46h23M288 80h23M54 104v19M284 82v41"/>
+            <path d="M33 25v76M302 47v32M55 116H283" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+          </g>
+          <g fill="#00675e" font-size="14" font-weight="bold" font-style="italic">
+            <text x="6" y="68">Dₕ</text><text x="314" y="68">Dₛ</text><text x="164" y="136">L</text>
+          </g>
+        </svg>
+        <label class="dimension"><span>Shank diameter (Dₛ)</span><span class="unit"><input name="shank" type="number" step="0.01" min="0.01" max="999" required>mm</span></label>
+        <label class="dimension"><span>Head diameter (Dₕ)</span><span class="unit"><input name="head" type="number" step="0.01" min="0.01" max="999" required>mm</span></label>
+        <label class="dimension"><span>Overall length (L)</span><span class="unit"><input name="length" type="number" step="0.01" min="0.01" max="999" required>mm</span></label>
+        <label class="dimension override">Size override
+          <select name="size"><option value="auto">Automatic</option><option>S</option><option>M</option><option>L</option></select>
+        </label>
+        <button type="submit" class="run">Run selection</button>
+      </form>
+      <section id="preview" class="panel" aria-live="polite"></section>
+    </div>
+    <section id="later" class="panel" hidden></section>
+    <p role="alert" id="error" hidden></p>
+    <footer>
+      <span>Synthetic data only. For demonstration use.</span>
+      <div id="actions"></div>
+    </footer>
+    <noscript>Enable JavaScript to run this local demo.</noscript>
+  </main>
+</body>
+</html>
